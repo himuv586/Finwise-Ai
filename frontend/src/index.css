@@ -1,0 +1,202 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-fw-bg-dark text-fw-text font-body;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0B1E16 0%, #0F2A1F 50%, #122E22 100%);
+    background-attachment: fixed;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(125, 255, 155, 0.3);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(125, 255, 155, 0.5);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+
+  /* FIX: All select dropdowns - solid background so options are readable */
+  select {
+    background-color: #0d2318 !important;
+    color: #ffffff !important;
+  }
+
+  select option {
+    background-color: #0d2318 !important;
+    color: #ffffff !important;
+    padding: 10px 14px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  select option:checked {
+    background-color: #1a4030 !important;
+    color: #7DFF9B !important;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    border-radius: 1rem;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300;
+  }
+
+  .glass-card-hover:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(125, 255, 155, 0.25);
+    box-shadow: 0 0 20px rgba(125, 255, 155, 0.1);
+    transform: translateY(-2px);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #66E38A, #A3FF6B);
+    @apply text-fw-bg-dark font-semibold font-display rounded-xl px-6 py-3 transition-all duration-200;
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 0 20px rgba(125, 255, 155, 0.4);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-ghost {
+    @apply glass-card text-fw-text-muted font-medium rounded-xl px-6 py-3 transition-all duration-200;
+  }
+
+  .btn-ghost:hover {
+    border-color: rgba(125, 255, 155, 0.3);
+    color: #7DFF9B;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl font-body text-fw-text placeholder-fw-text-subtle focus:outline-none transition-all duration-200;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+  }
+
+  .input-field:focus {
+    border-color: rgba(125, 255, 155, 0.5);
+    box-shadow: 0 0 15px rgba(125, 255, 155, 0.1);
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  /* Select fields specifically - solid bg so dropdown options are always visible */
+  select.input-field {
+    background-color: #0d2318;
+    color: #ffffff;
+    cursor: pointer;
+    appearance: auto;
+  }
+
+  select.input-field:focus {
+    background-color: #0d2318;
+  }
+
+  select.input-field option {
+    background-color: #0d2318;
+    color: #ffffff;
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+
+  select.input-field option:hover {
+    background-color: #1a4030;
+    color: #7DFF9B;
+  }
+
+  select.input-field option:checked,
+  select.input-field option:focus {
+    background-color: #1a4030;
+    color: #7DFF9B;
+  }
+
+  .nav-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-fw-text-subtle transition-all duration-200 font-medium;
+  }
+
+  .nav-link:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #7DFF9B;
+  }
+
+  .nav-link.active {
+    background: rgba(125, 255, 155, 0.1);
+    color: #7DFF9B;
+    border: 1px solid rgba(125, 255, 155, 0.2);
+  }
+
+  .stat-card {
+    @apply glass-card p-5;
+  }
+
+  .badge-green {
+    @apply text-xs font-mono font-medium px-2 py-0.5 rounded-full;
+    background: rgba(125, 255, 155, 0.15);
+    color: #7DFF9B;
+    border: 1px solid rgba(125, 255, 155, 0.3);
+  }
+
+  .badge-red {
+    @apply text-xs font-mono font-medium px-2 py-0.5 rounded-full;
+    background: rgba(255, 100, 100, 0.15);
+    color: #ff6b6b;
+    border: 1px solid rgba(255, 100, 100, 0.3);
+  }
+
+  .badge-yellow {
+    @apply text-xs font-mono font-medium px-2 py-0.5 rounded-full;
+    background: rgba(255, 210, 80, 0.15);
+    color: #ffd250;
+    border: 1px solid rgba(255, 210, 80, 0.3);
+  }
+}
+
+/* Custom animations */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.03) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Score gauge styles */
+.score-ring {
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
